@@ -1,0 +1,547 @@
+/*Väljer att ha så kallade globala färger som genomsyrar webbplatsen. Naturliga toner*/
+:root {
+    --cream: #f6f3ed;
+    --sand: #ddd2c3;
+    --taupe: #a99a87;
+    --olive: #626b53;
+    --dark: #292923;
+}
+
+/*Så padding osv inkluderas i storleken*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: normal;
+    /*I stället för fetare stil*/
+}
+
+/*Logo och huvudmeny bredvid varandra*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 25px 5%;
+}
+
+/*Logotyp*/
+.logo img {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+/*Horisontell meny*/
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--dark);
+}
+
+/*Ändrar bara färgen på muspekaren vid hover*/
+.main-nav a:hover {
+    color: var(--olive);
+}
+
+/*Hero-bilden fyller hela bredden och förvrängs inte*/
+.hero img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-text {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin: 0 0 20px;
+}
+
+.hero-text p {
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/*Stylar vanlig länk som en knapp*/
+.button {
+    display: inline-block;
+    background-color: var(--olive);
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: var(--dark);
+}
+
+/*Begränsar bredden på innehållet samt gör en centrering*/
+.products {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/*3 lika breda kolumner*/
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin: 35px 0;
+}
+
+.product img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    filter: drop-shadow(5px 10px 6px #b8b8b8);
+    /*Skugga på bilderna, blev lite snyggare så*/
+}
+
+
+.product h3 {
+    font-size: 24px;
+}
+
+/*Nyheter*/
+.news {
+    background-color: var(--sand);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.news h2 {
+    font-size: 36px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.news-item {
+    text-align: left;
+}
+
+.news-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.news-item time {
+    font-size: 13px;
+}
+
+.news-item h3 {
+    font-size: 26px;
+}
+
+.news-item p {
+    line-height: 1.6;
+}
+
+.news-item a {
+    color: var(--olive);
+    text-decoration: none;
+}
+
+.news-item a:hover {
+    text-decoration: underline;
+}
+
+/*Sidfot*/
+footer {
+    background-color: var(--dark);
+    color: var(--cream);
+    padding: 40px 20px 15px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+footer .logo {
+    color: var(--cream);
+    display: inline-block;
+}
+
+footer h2 {
+    font-size: 22px;
+}
+
+footer a {
+    color: var(--cream);
+    text-decoration: none;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+    line-height: 2;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--olive);
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 13px;
+}
+
+
+/*Om oss-sidan*/
+.about {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.about h1 {
+    font-size: 48px;
+    text-align: center;
+}
+
+/*Två lika breda kolumner med vertikalt centrerat innehåll*/
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    align-items: center;
+}
+
+.about-grid img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-text h2 {
+    font-size: 36px;
+}
+
+.about-text p {
+    line-height: 1.8;
+}
+
+/*Personal*/
+.staff {
+    background-color: var(--sand);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.staff h2 {
+    font-size: 36px;
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 40px;
+}
+
+.staff-member img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.staff-member h3 {
+    font-size: 26px;
+}
+
+.staff-member p {
+    line-height: 1.6;
+}
+
+/*Nyhetssida med centrerat innehåll och begränsad bredd*/
+.news-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.news-page h1 {
+    font-size: 48px;
+    text-align: center;
+}
+
+.news-page>p {
+    text-align: center;
+}
+
+/*Utformning av nyhetsartiklar*/
+.news-article {
+    margin-top: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--taupe);
+}
+
+.news-article img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.news-article h2 {
+    font-size: 32px;
+}
+
+.news-article time {
+    font-size: 13px;
+}
+
+.news-article p {
+    line-height: 1.8;
+}
+
+/*Produkter*/
+.products h1 {
+    font-size: 48px;
+}
+
+.product h2 {
+    font-size: 24px;
+}
+
+/*För att framhäva priset */
+.price {
+    font-weight: bold;
+    color: var(--olive);
+}
+
+/*Kontaktsidan*/
+.contact {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.contact h1 {
+    font-size: 48px;
+    text-align: center;
+}
+
+.contact>p {
+    text-align: center;
+}
+
+/*Två lika breda kolumner för kontaktinformation och formulär*/
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    margin-top: 40px;
+}
+
+.contact-info h2 {
+    font-size: 32px;
+}
+
+.contact-info p {
+    line-height: 1.8;
+}
+
+/*Kontaktformulär*/
+.contact-form {
+    background-color: var(--sand);
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.contact-form label {
+    margin-bottom: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--taupe);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/*Markerar det formulärfält som användaren befinner sig i*/
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid var(--olive);
+}
+
+/*Tillåter att meddelandefältet förstoras på höjden*/
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/*AI-redovisning med begränsad bredd för bättre läsbarhet*/
+.ai {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.ai h1 {
+    font-size: 48px;
+    text-align: center;
+}
+
+.ai h2 {
+    font-size: 28px;
+    margin-top: 40px;
+}
+
+.ai p {
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+
+    /*Centrerar logo och huvudmeny på mindre skärmar*/
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+        border-bottom: 1px solid var(--sand);
+    }
+
+    .main-nav {
+        width: 100%;
+    }
+
+    /*Fördelar menyalternativen på två centrerade rader, annars hamnade "Kontakt" ensam på rad 2*/
+    .main-nav ul {
+        justify-content: center;
+        gap: 15px 20px;
+        margin: 0;
+    }
+
+    .main-nav li {
+        flex-basis: 27%;
+        text-align: center;
+    }
+
+    .main-nav a {
+        white-space: nowrap;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /*Minskar hero-bildens höjd*/
+    .hero img {
+        height: 300px;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    /*Placerar nyheterna under varandra*/
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /*Footern blir i en centrerad kolumn*/
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    /*Lägger innehållet i en kolumn på mindre skärmar */
+    .about-grid,
+    .staff-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid img {
+        height: 300px;
+    }
+
+    /*Nyhetssidan*/
+    .news-article img {
+        height: 250px;
+    }
+
+    .news-page h1 {
+        font-size: 36px;
+    }
+
+    /*Kontakt*/
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .contact h1 {
+        font-size: 36px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+}
