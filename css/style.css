@@ -105,6 +105,7 @@ header {
 .hero-text .wp-block-buttons {
     justify-content: center;
 }
+
 /*Tar bort knappens rundande hörn*/
 .hero-text .wp-block-button__link {
     border-radius: 0;
@@ -300,7 +301,8 @@ footer a:hover {
 
 /*Centrerar kolumnernas innehåll vertikalt, gäller både about och block*/
 .about-grid.wp-block-columns {
-    align-items: center !important; /*För att detta ska gå över Wordpress CSS-regler*/
+    align-items: center !important;
+    /*För att detta ska gå över Wordpress CSS-regler*/
 }
 
 /*Personal med heltäckande bakgrund*/
@@ -308,10 +310,12 @@ footer a:hover {
     background-color: var(--sand);
     padding: 60px 20px;
     text-align: center;
-    box-shadow: 0 0 0 100vmax var(--sand); /*Skugga runt elementet, 2 första nollorna är ingen förskjutning i sida eller höjd,
+    box-shadow: 0 0 0 100vmax var(--sand);
+    /*Skugga runt elementet, 2 första nollorna är ingen förskjutning i sida eller höjd,
     tredje nollan för för ingen oskärpa, medan 100vmax är att det sprids utanför elementet, 1 vmax innebär 1% av webbläsarfönstrets
     största dimension*/
-    clip-path: inset(0 -100vmax); /*Beskär området som visas, man begränsar skuggan uppe och nere men det får sträckas sidledes*/
+    clip-path: inset(0 -100vmax);
+    /*Beskär området som visas, man begränsar skuggan uppe och nere men det får sträckas sidledes*/
 }
 
 .staff h2 {
