@@ -44,25 +44,25 @@ Syftet med uppgiften är att skapa en dynamisk webbplats där innehållet kan ad
 
 - WordPress-tillägg
 
-- Contact Form 7 – kontaktformulär.
+- Fluent forms – kontaktformulär
 
-- Yoast SEO – sökmotoroptimering.
+- Yoast SEO – sökmotoroptimering
 
-- Independent Analytics – besöksstatistik.
+- Statify – statistik över sidvisningar
 
 ### Installation
 
 Installera WordPress.
 
-Klona detta repository eller ladda ner temafilerna.
+Klona detta repository eller ladda ner temafilerna
 
-- Placera temamappen i wp-content/themes/.
+- Placera temamappen i wp-content/themes/
 
-- Aktivera temat STILLA i WordPress.
+- Aktivera temat STILLA i WordPress
 
-- Installera och aktivera ovanstående tillägg.
+- Installera och aktivera ovanstående tillägg
 
-- Skapa sidor, inlägg, menyer och widgets via WordPress administrationsgränssnitt.
+- Skapa sidor, inlägg, menyer och widgets via WordPress administrationsgränssnitt
 
 ### AI-användning
 
@@ -70,4 +70,4 @@ Under arbetets gång har jag använt ChatGPT som stöd vid planering, programmer
 
 ### Publicerad webbplats
 
-Länk läggs till efter publicering.
+https://studenter.miun.se/~elro2506/writeable/stilla/

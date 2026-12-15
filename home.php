@@ -13,7 +13,7 @@
                 the_post();
         ?>
 
-                <article class="news-article">
+                <article class="news-article" id="nyhet-<?php the_ID(); ?>">
 
                     <?php
                     if (has_post_thumbnail()) {

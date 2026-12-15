@@ -68,7 +68,7 @@
 
                         <?php the_excerpt(); ?>
 
-                        <a href="<?php the_permalink(); ?>">Läs mer →</a>
+                        <a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) . '#nyhet-' . get_the_ID() ); ?>">Läs mer →</a>
 
                     </article>
 
