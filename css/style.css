@@ -57,7 +57,7 @@ header {
     color: var(--dark);
 }
 
-/*Ändrar bara färgen på muspekaren vid hover*/
+/*Ändrar länkens textfärg vid hover*/
 .main-nav a:hover {
     color: var(--olive);
 }
@@ -86,7 +86,9 @@ header {
 }
 
 /*Stylar vanlig länk som en knapp*/
-.button {
+.button,
+/*Detta är namnet som Wordpress tilldelar knappblocket*/
+.wp-block-button__link {
     display: inline-block;
     background-color: var(--olive);
     color: white;
@@ -94,8 +96,18 @@ header {
     text-decoration: none;
 }
 
-.button:hover {
+.button:hover,
+.wp-block-button__link:hover {
     background-color: var(--dark);
+}
+
+/*Centrerar knappblocket*/
+.hero-text .wp-block-buttons {
+    justify-content: center;
+}
+/*Tar bort knappens rundande hörn*/
+.hero-text .wp-block-button__link {
+    border-radius: 0;
 }
 
 /*Begränsar bredden på innehållet samt gör en centrering*/
@@ -128,6 +140,25 @@ header {
     /*Skugga på bilderna, blev lite snyggare så*/
 }
 
+/*Anpassar WordPress kolumnblock till produktsektionen*/
+.products .wp-block-columns {
+    gap: 40px;
+    margin: 35px 0;
+}
+
+/*Wordpress använder detta HTML-element runt bildblocken*/
+.products figure {
+    margin: 0;
+}
+
+/*Centrerar knappen under produkterna*/
+.products .wp-block-buttons {
+    justify-content: center;
+}
+
+.products .wp-block-button__link {
+    border-radius: 0;
+}
 
 .product h3 {
     font-size: 24px;
@@ -259,7 +290,7 @@ footer a:hover {
     border-radius: 20px;
 }
 
-.about-text h2 {
+.about-grid h2 {
     font-size: 36px;
 }
 
@@ -267,16 +298,26 @@ footer a:hover {
     line-height: 1.8;
 }
 
-/*Personal*/
+/*Centrerar kolumnernas innehåll vertikalt, gäller både about och block*/
+.about-grid.wp-block-columns {
+    align-items: center !important; /*För att detta ska gå över Wordpress CSS-regler*/
+}
+
+/*Personal med heltäckande bakgrund*/
 .staff {
     background-color: var(--sand);
     padding: 60px 20px;
     text-align: center;
+    box-shadow: 0 0 0 100vmax var(--sand); /*Skugga runt elementet, 2 första nollorna är ingen förskjutning i sida eller höjd,
+    tredje nollan för för ingen oskärpa, medan 100vmax är att det sprids utanför elementet, 1 vmax innebär 1% av webbläsarfönstrets
+    största dimension*/
+    clip-path: inset(0 -100vmax); /*Beskär området som visas, man begränsar skuggan uppe och nere men det får sträckas sidledes*/
 }
 
 .staff h2 {
     font-size: 36px;
 }
+
 
 .staff-grid {
     display: grid;
@@ -286,12 +327,21 @@ footer a:hover {
     gap: 40px;
 }
 
+/*Centrerar personalens kolumnblock horisontellt*/
+.staff .staff-grid {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
 .staff-member img {
     width: 100%;
     height: 350px;
     object-fit: cover;
     border-radius: 20px;
 }
+
 
 .staff-member h3 {
     font-size: 26px;
@@ -437,6 +487,28 @@ footer a:hover {
     font-size: 16px;
 }
 
+/*Anpassar avståndet mellan formulärfälten*/
+.contact-form p {
+    margin: 0 0 15px;
+}
+
+/*Anpassar skickaknappen från Contact Form 7 eftersom det tillägget har egna element. I denna CSS-kod nedan
+riktar jag det mot input-element som har attribut type med värde submit*/
+.contact-form input[type="submit"] {
+    background-color: var(--olive);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    width: auto;
+    font-size: 16px;
+}
+
+/*Anpassar e-postlänkens färg*/
+.contact-info a {
+    color: var(--olive);
+}
+
 /*AI-redovisning med begränsad bredd för bättre läsbarhet*/
 .ai {
     max-width: 800px;
@@ -456,6 +528,69 @@ footer a:hover {
 
 .ai p {
     line-height: 1.8;
+}
+
+/*Standardmallen för undersidor*/
+.page-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.page-content h1 {
+    font-size: 48px;
+    text-align: center;
+}
+
+.page-content p {
+    line-height: 1.8;
+}
+
+.page-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*Bred sidmall för exempelvis produkter och företagspresentation*/
+.wide-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.wide-content h1 {
+    font-size: 48px;
+    text-align: center;
+}
+
+.wide-content p {
+    line-height: 1.6;
+}
+
+.wide-content img {
+    max-width: 100%;
+}
+
+/*Centrerar innehållet i produktkolumnerna för annars fylldes hela bredden*/
+.wide-content .product {
+    text-align: center;
+}
+
+/*Centrerar introduktionstexten på den breda sidmallen, tecknet > betyder att det är riktat mot direkta barn till wide-content.
+Stycken längre nerpåverkas inte av denna regel*/
+.wide-content>p {
+    text-align: center;
+}
+
+/*Anpassar avståndet mellan Wordpress kolumnblock på den breda sidmallen*/
+.wide-content .wp-block-columns {
+    gap: 40px;
+    margin: 35px 0;
+}
+
+/*Tar bort WordPress standardmarginal runt bilderna*/
+.wide-content .product figure {
+    margin: 0;
 }
 
 @media (max-width: 768px) {
